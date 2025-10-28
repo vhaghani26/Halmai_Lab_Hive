@@ -56,3 +56,79 @@ module load conda
 ```
 
 If you want to do this automatically upon login, add it into your `.profile`. More information on Hive-specific information can be found [here](https://docs.hpc.ucdavis.edu/software/conda/?h=conda). You can also refer to the [Conda documentation](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) for how to create environments, activate them, deactivate them, and more.
+
+## Installing R Packagyes
+
+Once you have conda set up, create an environment.
+
+```
+conda create r_example
+```
+
+Activate the environment
+
+```
+conda activate r_example
+```
+
+Now install R. You can specify the version of R if needed like so (I usually like to include this in the name of the environment):
+
+```
+conda install r-base=4.1.2
+```
+
+Or just run the following to get the most recent version:
+
+```
+conda install r-base
+```
+
+In order to install R packages (i.e. those that typically use **`install.packages()`**, use the following notation:
+
+```
+conda install -c conda-forge r-{package_name}
+```
+
+The package name should be all lowercase like so:
+
+```
+conda install -c conda-forge r-tidygraph
+```
+
+Here are some other examples:
+
+```
+conda install -c conda-forge r-remotes
+conda install -c conda-forge r-xml2
+conda install -c conda-forge r-igraph
+conda install -c conda-forge r-reticulate
+conda install -c conda-forge r-v8
+conda install -c conda-forge r-ggraph
+conda install -c conda-forge r-umap
+conda install -c conda-forge r-treemap
+conda install -c conda-forge r-juicyjuice
+conda install -c conda-forge r-rcpptoml
+```
+
+If you want to use a Bioconductor package, first run the following to set up Bioconductor (note that I don't know _exactly_ what this is doing, but it works when I run it and lets me use Bioconductor packages, so just run it):
+
+```
+conda install -c conda-forge r-biocmanager
+conda install -c bioconda bioconductor-biocversion
+conda install bioconductor-biocparallel
+```
+
+Now you can install Bioconductor packages using this notation, again with the names being all lowercase:
+
+```
+conda install -c bioconda bioconductor-{bioconductor_package}
+```
+
+Here are some examples:
+
+```
+conda install -c bioconda bioconductor-chipseeker
+conda install -c bioconda bioconductor-rrvgo
+conda install -c bioconda bioconductor-pcatools
+conda install -c bioconda bioconductor-enrichplot
+```
