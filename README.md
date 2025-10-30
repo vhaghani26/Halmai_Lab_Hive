@@ -7,10 +7,12 @@ This document is for Hive users in the Halmai Lab. If you are not familiar with 
 * [Requesting a Hive Account](#requesting-a-hive-account)
 * [Logging into Hive](#logging-into-hive)
 * [Configuring Your Profile](#configuring-your-profile)
+* [Job Submission](#job-submission)
 * [Data Storage](#data-storage)
 	* [Genomes](#genomes)
 	* [Aliasing Data](#aliasing-data)
 	* [Transferring Data](#transferring-data)
+* [Submitting Data to a Public Repository](#submitting-data-to-a-public-repository)
 * [Conda Usage](#conda-usage)
 
 ## Requesting a Hive Account
@@ -129,6 +131,10 @@ source ~/.profile
 
 To implement any changes, either restart your terminal or run `source ~/.profile` and they will be implemented. 
 
+## Job Submission
+
+Jobs should not be run on the head/login node, so you will need to use the SLURM system to request resources. Information on job submission can be found [here](https://github.com/vhaghani26/Halmai_Lab_Hive/blob/main/slurm.md).
+
 ## Data Storage
 
 To determine how much space we have available, use `df`.
@@ -221,6 +227,23 @@ rsync -azPnv "local path" username@hive.hpc.ucdavis.edu:/quobyte/jhalmailab/User
 ```
 rsync -azP "local path" username@hive.hpc.ucdavis.edu:/quobyte/jhalmailab/UserFolder/DirectoryName
 ```
+
+## Submitting Data to a Public Repository
+
+### NCBI SRA
+
+1. Initiate the SRA submission process on NCBI
+2. Fill out all necessary metadata tables/project details
+3. At the file upload step, select "FTP Instructions"
+4. Run `ftp [ftp link]` where `[ftp link]` is the string it sends you starting with `ftp-`
+5. For some reason that eludes me, this fails every time, so just type `quit` and rerun the exact same command as before. This will prompt you for a username. Enter the username it says in the "FTP Instructions" (something like `subftp`)
+6. Enter the password from the portal when prompted
+7. Enter the directory by copying the `cd` command in the portal
+8. Create a new directory (I usually do something like `projectname_datatype`)
+9. Change into the new directory
+10. Type `mput *.fq.gz` or `mput *.fastq.gz` depending on your file extension
+11. It will ask something with mput followed by a bunch of letters. Type `a` and click enter (this means "all" with regards to the files following the wildcard you specified)
+12. Run this whole thing in screen, otherwise the transfer will stop once you log out/internet cuts out. When you check in and it says the transfer is complete, log back into the NCBI SRA portal and load the folder you made use "Preload Folder" and it will confirm the files are all uploaded
 
 ## Conda Usage 
 
