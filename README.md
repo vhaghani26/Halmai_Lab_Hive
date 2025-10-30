@@ -153,7 +153,7 @@ du -sh --total {directory}
 To prevent unnecessary space from being taken up, we will have genomes in a central location for the lab to use. This can be found in:
 
 ```
-/quobyte/jhalmaigrp/
+/quobyte/jhalmaigrp/genomes/
 ```
 
 It is divided by species and has subdirectories for easy access to indexed genomes.
