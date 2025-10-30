@@ -56,7 +56,7 @@ sbatch {your_script}.slurm
 
 You will see your job was successfully submitted and will be given an associated Job ID number: `Submitted batch job {job_id}`. To submit the job, you can write a SLURM script and submit it.
 
-#### SLURM Script Template
+### SLURM Script Template
 
 ```
 #!/bin/bash
